@@ -33,25 +33,33 @@ Features
 - Story chapters and Survival mode, from the menus to the missions.
 - Videos (intro and cutscenes) with subtitles.
 - Progress saved on the device.
+- **60 fps** in the missions (30 fps optional, as on the Apple TV); no slow motion when the frame rate drops.
+- **Slower enemy ships** (half of the original speed by default, adjustable), in the story and in Survival, so they are
+  easier to follow and hit.
 
 ### Controls
 - **Joystick** mode (default): on-screen controls in the style of Galaxy on Fire 3, shown only during flight.
 - **Siri Remote** mode (default on Android TV): tilt the device to steer, swipe for boost, brake and rolls, as on the Apple TV.
 - Bluetooth/USB controllers work.
 - Touch the game's own buttons and lists in the menus.
-- On-screen **Back** button in the menus and a back gesture from the left edge of the screen.
+- Steering tuned for the on-screen stick (separately at 60 and 30 fps) and for physical controllers.
+- On-screen **Back** button in the menus; Android's Back key works too.
 
 ### Extras
 - Game languages: English, Deutsch, Français, Italiano, Español and an unofficial **Brazilian Portuguese** translation.
 - Screenshots in Action Freeze, saved to your gallery.
 - Missions load faster after the first time, and the game uses much less memory than a direct port would.
 - Music and videos pause when you leave the app and continue when you come back.
+- On 64-bit Android TV devices the game appears on the TV home screen with its own banner.
 
 Requirements
 ----------------
 
 - Android 8.0 or newer.
-- 64-bit ARM device (arm64-v8a). Devices without 32-bit support are fine.
+- **64-bit Android on ARM** (`arm64-v8a` among the supported ABIs). Devices without 32-bit support are fine.
+  A 64-bit processor is not enough: many TV sticks and boxes run 32-bit Android (for example the Xiaomi TV Stick 4K)
+  and the APK reports that it is not compatible. Check with an app such as AIDA64 (Processor → Supported ABIs) or with
+  `adb shell getprop ro.product.cpu.abilist`.
 - Free space for the extracted game plus a few hundred MB of caches (during the first start, the zipped and
   extracted copies exist at the same time).
 - Your own copy of the game files:
@@ -79,8 +87,17 @@ Settings
 |---|---|---|
 | Game language | Automatic (follows the system), English, Deutsch, Français, Italiano, Español, Português (Brasil) | Automatic |
 | Controls | Joystick or Siri Remote | Joystick (Siri Remote on Android TV) |
-| Back by gesture | Swipe from the left edge to go back | On |
+| Frame rate | 60 or 30 fps in the missions (the outer menus always run at 30) | 60 fps |
 | Debug | Saves a log to report problems | Off |
+
+### Advanced options (`ManticoreRising/config.txt`)
+
+| Option | What it does | Default |
+|---|---|---|
+| `enemy_speed` | Enemy ship speed, from `0.5` to `1.0` (`1` = original) | `0.50` |
+| `stick_curve`, `stick_smooth` | On-screen stick response curve and smoothing (seconds) at 60 fps | `1.50`, `0.10` |
+| `stick_smooth_30fps`, `stick_gain_30fps` | On-screen stick smoothing and maximum turn rate at 30 fps | `0.15`, `0.75` |
+| `pad_curve`, `pad_smooth`, `pad_gain` | The same for physical controllers | `2.20`, `0.15`, `0.85` |
 
 Controls
 ----------------
@@ -128,6 +145,8 @@ Known limitations
 
 - Game Center, achievements and leaderboards do not work (the button is hidden).
 - Voices are in English only.
+- On a Snapdragon 865 the heaviest Survival waves run at about 45–50 fps at the 60 fps setting.
+- Not tested yet on Android TV devices, low-RAM devices or other aspect ratios.
 
 Reporting bugs
 ----------------
@@ -143,7 +162,7 @@ Credits
 ----------------
 
 - **Deep Silver FISHLABS**, for Galaxy on Fire – Manticore RISING.
-- The **Galaxy on Fire community on Discord** — [The Kaamo Club](https://discord.gg/the-kaamo-club-galaxy-on-fire-226528541368385536).
+- The **Galaxy on Fire community on Discord** — [The Kaamo Club](https://discord.gg/the-kaamo-club-galaxy-on-fire-226528541368385536) — for the support and testing.
 - **Eight**, for providing the game for study.
 - **Alberwood**, author of the loader.
 

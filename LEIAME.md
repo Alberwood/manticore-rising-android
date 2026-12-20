@@ -33,25 +33,33 @@ Recursos
 - Capítulos da história e modo Sobrevivência, dos menus às missões.
 - Vídeos (abertura e cutscenes) com legendas.
 - Progresso salvo no aparelho.
+- **60 fps** nas missões (30 fps opcional, como na Apple TV); sem câmera lenta quando a taxa de quadros cai.
+- **Naves inimigas mais lentas** (metade da velocidade original por padrão, ajustável), na história e no Sobrevivência,
+  para ficar mais fácil acompanhar e acertar.
 
 ### Controles
 - Modo **Joystick** (padrão): controles na tela no estilo do Galaxy on Fire 3, exibidos só durante o voo.
 - Modo **Siri Remote** (padrão na TV Android): incline o aparelho para pilotar e arraste para turbo, freio e giros, como na Apple TV.
 - Controles Bluetooth/USB funcionam.
 - Toque direto nos botões e listas do próprio jogo nos menus.
-- Botão **Voltar** na tela nos menus e gesto de voltar pela borda esquerda da tela.
+- Pilotagem ajustada para o analógico da tela (separadamente a 60 e a 30 fps) e para controles físicos.
+- Botão **Voltar** na tela nos menus; a tecla Voltar do Android também funciona.
 
 ### Extras
 - Idiomas do jogo: English, Deutsch, Français, Italiano, Español e uma tradução não oficial para o **português do Brasil**.
 - Capturas de tela no Pausar Ação, salvas na galeria.
 - As missões carregam mais rápido depois da primeira vez, e o jogo usa bem menos memória do que usaria num port direto.
 - Música e vídeos pausam quando você sai do app e continuam quando você volta.
+- Em aparelhos de TV Android de 64 bits o jogo aparece na tela inicial da TV com banner próprio.
 
 Requisitos
 ----------------
 
 - Android 8.0 ou mais novo.
-- Aparelho ARM de 64 bits (arm64-v8a). Aparelhos sem suporte a 32 bits funcionam.
+- **Android de 64 bits em ARM** (`arm64-v8a` entre as ABIs suportadas). Aparelhos sem suporte a 32 bits funcionam.
+  Processador de 64 bits não basta: muitos sticks e TV boxes rodam Android de 32 bits (por exemplo o Xiaomi TV Stick 4K)
+  e neles o APK aparece como não compatível. Confira num app como o AIDA64 (Processador → ABIs suportadas) ou com
+  `adb shell getprop ro.product.cpu.abilist`.
 - Espaço livre para o jogo extraído e mais algumas centenas de MB de cache (na primeira abertura, a cópia compactada e a
   extraída ocupam espaço ao mesmo tempo).
 - A sua própria cópia dos arquivos do jogo:
@@ -79,8 +87,17 @@ Configurações
 |---|---|---|
 | Idioma do jogo | Automático (segue o sistema), English, Deutsch, Français, Italiano, Español, Português (Brasil) | Automático |
 | Controles | Joystick ou Siri Remote | Joystick (Siri Remote na TV Android) |
-| Voltar por gesto | Arrastar da borda esquerda para voltar | Ligado |
+| Taxa de quadros | 60 ou 30 fps nas missões (os menus de fora sempre rodam a 30) | 60 fps |
 | Depuração | Grava um log para relatar problemas | Desligado |
+
+### Opções avançadas (`ManticoreRising/config.txt`)
+
+| Opção | O que faz | Padrão |
+|---|---|---|
+| `enemy_speed` | Velocidade das naves inimigas, de `0.5` a `1.0` (`1` = original) | `0.50` |
+| `stick_curve`, `stick_smooth` | Curva de resposta e suavização (segundos) do analógico da tela a 60 fps | `1.50`, `0.10` |
+| `stick_smooth_30fps`, `stick_gain_30fps` | Suavização e giro máximo do analógico da tela a 30 fps | `0.15`, `0.75` |
+| `pad_curve`, `pad_smooth`, `pad_gain` | O mesmo para controles físicos | `2.20`, `0.15`, `0.85` |
 
 Controles
 ----------------
@@ -128,6 +145,8 @@ Limitações conhecidas
 
 - Game Center, conquistas e placares não funcionam (o botão fica escondido).
 - As vozes são só em inglês.
+- Num Snapdragon 865 as ondas mais pesadas do Sobrevivência rodam a cerca de 45–50 fps na opção de 60 fps.
+- Ainda não testado em aparelhos de TV Android, aparelhos com pouca RAM ou outras proporções de tela.
 
 Relatando problemas
 ----------------
@@ -143,7 +162,7 @@ Agradecimentos
 ----------------
 
 - **Deep Silver FISHLABS**, pelo Galaxy on Fire – Manticore RISING.
-- À **comunidade Galaxy on Fire no Discord** — [The Kaamo Club](https://discord.gg/the-kaamo-club-galaxy-on-fire-226528541368385536).
+- À **comunidade Galaxy on Fire no Discord** — [The Kaamo Club](https://discord.gg/the-kaamo-club-galaxy-on-fire-226528541368385536) — pelo apoio e pelos testes.
 - Ao **Eight**, por ter cedido o jogo para estudo.
 - **Alberwood**, autor do loader.
 
